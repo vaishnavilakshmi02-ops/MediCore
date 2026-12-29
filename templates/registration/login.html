@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sign in | MediCore{% endblock %}
+{% block content %}
+<div class="login-wrap"><div class="login-card">
+  <div class="text-center mb-4"><div class="brand-mark">✚</div><h2 class="fw-bold">Welcome to MediCore</h2><p class="text-muted">Sign in to manage hospital operations</p></div>
+  {% if form.errors %}<div class="alert alert-danger">Please check your username and password.</div>{% endif %}
+  <form method="post">{% csrf_token %}
+    <label class="form-label">Username</label>{{ form.username }}
+    <label class="form-label mt-3">Password</label>{{ form.password }}
+    <button class="btn btn-primary w-100 mt-4">Sign in</button>
+  </form>
+  <p class="small text-muted mt-3 mb-0">Ask your system administrator for an account.</p>
+</div></div>
+{% endblock %}

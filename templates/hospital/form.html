@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | MediCore{% endblock %}
+{% block content %}
+<div class="mb-4"><a href="{% url 'listing' section %}" class="text-decoration-none">← Back</a><h2 class="fw-bold mt-2">{{ title }}</h2></div>
+<div class="panel form-panel"><form method="post">{% csrf_token %}
+  {% for field in form %}<div class="mb-3"><label class="form-label fw-semibold">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}{% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>{% endfor %}
+  <div class="d-flex gap-2"><button class="btn btn-primary">Save</button><a class="btn btn-light" href="{% url 'listing' section %}">Cancel</a></div>
+</form></div>
+{% endblock %}

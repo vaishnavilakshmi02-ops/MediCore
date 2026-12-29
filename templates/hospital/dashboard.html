@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | MediCore{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h2 class="fw-bold mb-1">Hospital dashboard</h2><p class="text-muted mb-0">Overview of your hospital operations</p></div><a class="btn btn-primary" href="{% url 'create' 'appointments' %}">+ New appointment</a></div>
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3"><div class="stat-card"><span>Patients</span><strong>{{ patients_count }}</strong><small>Registered patients</small></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="stat-card"><span>Doctors</span><strong>{{ doctors_count }}</strong><small>Doctor profiles</small></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="stat-card"><span>Departments</span><strong>{{ departments_count }}</strong><small>Hospital departments</small></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="stat-card"><span>Appointments</span><strong>{{ appointments_count }}</strong><small>Total appointments</small></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-8"><div class="panel"><div class="d-flex justify-content-between mb-3"><h5 class="fw-bold">Recent appointments</h5><a href="{% url 'listing' 'appointments' %}">View all</a></div>
+    <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Patient</th><th>Doctor</th><th>Date & time</th><th>Status</th></tr></thead><tbody>
+    {% for a in recent_appointments %}<tr><td>{{ a.patient.name }}</td><td>{{ a.doctor.name }}</td><td>{{ a.appointment_at|date:"d M Y, h:i A" }}</td><td><span class="status">{{ a.status }}</span></td></tr>{% empty %}<tr><td colspan="4" class="text-muted text-center py-4">No appointments yet. Add your first appointment.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div></div>
+  <div class="col-lg-4"><div class="panel h-100"><h5 class="fw-bold">Quick actions</h5>
+    <a class="quick-link" href="{% url 'create' 'patients' %}">＋ Register a patient</a>
+    <a class="quick-link" href="{% url 'create' 'doctors' %}">＋ Add a doctor</a>
+    <a class="quick-link" href="{% url 'create' 'departments' %}">＋ Add a department</a>
+    <a class="quick-link" href="{% url 'create' 'records' %}">＋ Add medical record</a>
+    <hr><div class="text-muted small">Unpaid invoices</div><div class="fs-2 fw-bold">{{ unpaid_count }}</div><a href="{% url 'listing' 'billing' %}">Review billing →</a>
+  </div></div>
+</div>
+{% endblock %}
